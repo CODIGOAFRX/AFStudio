@@ -1,0 +1,41 @@
+AF STUDIO   |   Windows x64   |   Versión preliminar
+
+Abre AFStudio.exe desde la carpeta descomprimida. Mantén juntos los archivos del programa. Requiere Microsoft Edge WebView2 Runtime y .NET Framework 4.6.2 o posterior.
+
+TEMA Y PREFERENCIAS
+El tema predeterminado es AF · Tinta. En OPTIONS > Theme settings puedes cambiar el rosa, elegir colores independientes, ajustar la escala o volver al tema clásico. F1 busca atajos por combinación, área y estado. F10 abre los ajustes con MIDI seleccionado. F11 abre la ficha del proyecto. Los atajos dependen del panel bajo el puntero. En General puedes fijar el foco al último clic.
+
+AUDIO
+En OPTIONS > Audio settings o Ctrl Mayús F10 elige entrada, salida, frecuencia, búfer solicitado y bloque de grabación. Probar salida reproduce un tono y muestra los valores del motor. El tiempo calculado es la duración del bloque solicitado. La latencia de ida y vuelta incluye otros retardos y requiere una medición física. WebView2 puede ajustar el tamaño y Windows controla el búfer físico. La frecuencia de exportación es independiente.
+El botón de detección pide permiso para identificar las entradas y cierra el micrófono. La entrada MIDI requiere un dispositivo compatible y autorización del motor. La escucha de voz en directo está desactivada.
+
+VENTANAS
+F5 muestra y oculta Playlist. F6 abre y cierra Channel rack. F7 abre Piano roll para el canal del patrón seleccionado. F9 muestra y oculta Mixer. Alt F8 controla Browser.
+Arrastra la barra de título de una ventana para separarla. Usa su esquina inferior derecha para cambiar el tamaño. Haz doble clic en el título para maximizar o restaurar y clic derecho para acoplar. VIEW > Restaurar vista devuelve la distribución inicial.
+
+PATRONES
+Pulsa un paso del Channel rack para activar o desactivar un golpe. Con PAT escuchas el compás seleccionado y con SONG la sesión completa. Cambia la nota y el instrumento con F7. Los instrumentos de batería usan su afinación original. En el Browser, un clic reproduce una muestra y un doble clic la añade al patrón. El símbolo + junto al selector de patrones crea un patrón nuevo de 16 pasos que se repite durante cuatro compases. Las filas de un patrón comparten la salida de su pista en el mezclador.
+En Piano roll, Ctrl clic selecciona notas, Ctrl Mayús clic amplía la selección, Mayús y las flechas cambian la posición o afinación y Alt con rueda edita la propiedad. Mayús Intro muestra los eventos. F cambia entre velocidad y desplazamiento. I permite trazar una interpolación. F7 aplica y Esc descarta. Ctrl M importa el primer compás de un MIDI 0 o 1, con una nota por paso entre Do3 y Do5. Ctrl Mayús M exporta las notas del canal. Fuera del editor exporta los patrones y clips con información musical de la sesión a MIDI. Las grabaciones de audio no se transcriben.
+La rejilla de las pistas de audio muestra una vista previa. Para editarlas usa Playlist. El pincel pinta copias del clip elegido.
+
+GRABAR
+Abre el menú FILE para crear uno nuevo o probar la sesión Medianoche. Importa una o varias pistas o arrástralas desde el Explorador de Windows. Cada archivo se coloca al inicio en una pista nueva.
+Activa el piloto de grabación de la pista en el mixer y pulsa el círculo rojo del transporte o la tecla R. AF Studio solicita permiso y usa la entrada de audio seleccionada. Graba en mono sin devolver la voz a los altavoces. Usa auriculares. El botón cuadrado detiene y conserva la toma. Si ya hay audio por delante en esa pista, se crea otra.
+La compensación automática estima el retardo del equipo. Si la voz queda tarde, pulsa Compensación en la barra del mixer y añade los milisegundos del desfase. Si queda adelantada, usa un valor negativo. El ajuste afecta a las siguientes grabaciones.
+
+EDITAR
+Pulsa la regla para situar el cursor. Activa el imán para mover y cortar a intervalos musicales. Cambiar los BPM modifica la rejilla y el eco. El audio mantiene su velocidad original.
+P dibuja, E selecciona y C corta. Mantén Alt para ignorar la rejilla al desplazar, recortar por los bordes o cortar. Con Mayús y arrastre puedes clonar. Ctrl B duplica y Ctrl D deselecciona. Ctrl con rueda amplía bajo el cursor. Supr elimina. Ctrl Z alterna deshacer y rehacer de forma predeterminada. Ctrl Alt Z retrocede por pasos. Ctrl Y rehace.
+Ctrl G une clips de la misma pista. Ctrl Alt C crea otra pista con la selección procesada y silencia los originales. Ctrl Alt Mayús C incluye el silencio desde el principio. La consolidación termina en el último clip. Para conservar colas de efectos puedes exportar la mezcla. Las opciones de pista permiten renombrar o eliminar una pista.
+
+MEZCLAR
+En cada canal del mixer, pulsa el piloto de actividad para silenciarlo y el botón pequeño junto al mando de panorama para escucharlo en solitario. Arrastra los diales verticalmente. Un doble clic restablece el valor. La cadena procesa filtro de graves, ecualización, eco, efectos internos y plugins externos, en ese orden.
+Congelar calcula la cadena una vez y guarda el resultado en RAM para reducir la carga durante la reproducción. El volumen y panorama siguen disponibles. Editar efectos o clips, deshacer o reabrir el proyecto puede requerir congelar otra vez.
+
+PLUGINS
+Pulsa Añadir junto a FX y elige plugin externo. Prueba Amplitud.wasm en una pista estéreo. Este efecto aumenta la amplitud estéreo y en mono no cambia el sonido. Solo carga archivos de confianza que sigan la interfaz de AF Studio. Los plugins VST, VST3 y CLAP no son compatibles con esta versión.
+Los proyectos guardan los parámetros y la huella de cada plugin. Vuelve a cargar los módulos externos al reiniciar. Hasta entonces se omiten en la mezcla.
+
+GUARDAR
+Ctrl S abre el diálogo para guardar una copia .afstudio con el audio original completo, incluso las partes recortadas. Ctrl O abre una sesión. Guarda a menudo. En OPTIONS > File settings puedes activar copias locales automáticas o crear una manual. Se conservan en el perfil local, con un máximo compartido entre proyectos. Alt 1 recupera la última, Alt 2 la anterior y Alt 0 la décima. Al restaurar guarda de nuevo con Ctrl S.
+Exportar crea un archivo WAV estéreo de 44,1 kHz y 16 bits. La mezcla y las tomas se procesan en memoria local. La duración práctica depende de la RAM. Se admiten hasta 64 pistas y 59 efectos adicionales por canal. Son límites de edición. La cantidad que se puede reproducir en tiempo real depende del equipo y de cada efecto.

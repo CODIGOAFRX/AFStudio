@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" data-theme="neon">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>AF Studio</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="neon.css"><link rel="stylesheet" href="settings.css"></head>
+<body>
+<header>
+<div id="menus"><nav>
+<button id="project" popovertarget="menu">FILE</button><button data-menu="edit">EDIT</button><button data-menu="add">ADD</button><button data-menu="patterns">PATTERNS</button><button data-menu="view">VIEW</button><button data-menu="options">OPTIONS</button><button data-menu="tools">TOOLS</button><button id="tips">HELP</button>
+</nav><div id="hint"><b id="name"></b><span id="status"></span></div></div>
+<div class="topdeck">
+<div class="group mainKnobs" id="masters"></div>
+<div id="transport">
+<button id="mode" title="Patrón o canción"><span>PAT</span><span>SONG</span></button>
+<button id="play" data-i="play" title="Reproducir o pausar (Espacio)"></button>
+<button id="stop" data-i="stop" title="Detener (Esc)"></button>
+<button id="record" data-i="record" title="Grabar voz (R)"></button>
+<label class="tempo" title="Tempo de la rejilla"><input id="tempo" type="number" min="40" max="240" aria-label="Tempo">.000</label>
+</div>
+<div class="group opt"><button id="repeat" data-i="repeat" title="Repetir proyecto"></button><button id="home" data-i="home" title="Volver al inicio"></button><button id="readTime" data-i="clock" title="Cambiar contador entre tiempo y compases"></button></div>
+<button id="lcd" title="Cambiar unidades"><time id="clock"></time><small id="units">B:S:T</small></button>
+<div class="scope"><canvas id="wave" width="100" height="32"></canvas><div id="bars"><span></span><span></span></div></div>
+<div id="memory"><div id="ram"></div><div class="load"><div id="loadLine"></div></div></div>
+<div class="brand">AF Studio</div>
+</div>
+<div class="bottomdeck">
+<div class="group"><button id="undo" data-i="undo" title="Deshacer (Ctrl Z)"></button><button id="redo" data-i="redo" title="Rehacer (Ctrl Y)"></button></div>
+<div id="position"><input type="range" min="0" max="1000" value="0" id="seek" aria-label="Posición"></div>
+<button id="magnet" class="on" data-i="magnet" title="Ajustar a la rejilla"></button>
+<select id="snap" aria-label="Resolución de la rejilla"><option value="1">Beat</option><option value=".5">1/2 beat</option><option value=".25" selected>Line</option><option value=".125">1/2 step</option></select>
+<div id="pat"><button data-menu="patterns" data-i="triangle" title="Patrones"></button><select id="patSelect" aria-label="Patrón"></select><button id="newPat" data-i="plus" title="Añadir patrón de batería"></button></div>
+<div class="group views"><button id="viewList" data-i="playlist" title="Playlist (F5)"></button><button id="viewNotes" data-i="piano" title="Editor de notas (F7)"></button><button id="viewRack" data-i="rack" title="Channel rack (F6)"></button><button id="panel" class="on" data-i="mixer" title="Mixer (F9)"></button><button id="viewBrowser" data-i="browser" title="Browser (Alt F8)"></button></div>
+<div class="group files"><button id="add" data-i="mic" title="Añadir pista de voz"></button><button id="import" data-i="upload" title="Importar audio"></button><button id="quickSave" data-i="disk" title="Guardar proyecto"></button><button id="export" data-i="download" title="Exportar WAV"></button>
+<button id="quickPlugin" data-i="plug" title="Cargar plugin"></button><button id="guide" data-i="help" title="Ayuda"></button></div>
+<button id="device" title="Audio settings"></button>
+</div>
+</header>
+<nav id="menu" popover>
+<button id="new">Nuevo proyecto</button>
+<button id="version">Guardar nueva versión <kbd>Ctrl N</kbd></button><button id="open">Abrir proyecto <kbd>Ctrl O</kbd></button>
+<button id="save">Guardar proyecto <kbd>Ctrl S</kbd></button>
+<button data-do="import">Importar audio</button><button data-do="export">Exportar WAV</button><button id="exportMidi">Exportar MIDI <kbd>Ctrl Shift M</kbd></button><button id="rename">Cambiar nombre</button>
+<button id="example">Cargar sesión de ejemplo</button>
+<button id="help">Ayuda y atajos</button></nav>
+
+<nav id="commands" popover></nav>
+<div id="desktop">
+<aside id="browser">
+<div class="title"><button data-menu="view" data-i="triangle" title="Ver"></button><button id="collapse" data-i="up" title="Plegar carpetas"></button><button id="refresh" data-i="reset" title="Restablecer navegador"></button>Browser</div>
+<div id="tabs"><button class="on" data-tab="all" data-i="wave" title="Todos"></button><button data-tab="song" data-i="file" title="Proyecto"></button><button data-tab="sound" data-i="speaker" title="Sonidos"></button><button data-tab="fx" data-i="plug" title="Efectos"></button><button data-tab="fav" data-i="star" title="Favoritos"></button></div>
+<div id="tree"></div>
+<div id="preview"><span></span><canvas width="180" height="48"></canvas></div>
+<label id="searchBox"><b>TAGS</b><input type="search" aria-label="Buscar sonidos" id="search"><i data-i="search"></i></label>
+</aside>
+<div id="workspace">
+<div id="topWindows">
+<section class="window" id="rack">
+<div class="title"><button data-menu="patterns" data-i="triangle" title="Patrones"></button><button data-do="play" data-i="play" title="Reproducir"></button>
+<select id="rackFilter" aria-label="Filtrar canales"><option value="all">All</option><option value="drums">Drums</option><option value="audio">Audio</option></select>
+<span class="grip"></span><i data-i="speaker"></i>Channel rack<span class="spacer"></span><button id="fill" data-i="graph" title="Rellenar cada cuatro pasos"></button><button id="noteMode" data-i="piano" title="Editar notas"></button><button data-max="rack" data-i="expand" title="Maximizar"></button><button data-do="viewRack" data-i="close" title="Cerrar"></button></div>
+<div id="channels"></div><div class="rackBottom"><button data-do="newPat" data-i="plus" title="Añadir patrón"></button><div id="lights"></div></div>
+</section>
+<section class="window" id="playlist">
+<div class="title" id="tools">
+<button data-menu="edit" data-i="triangle" title="Edición"></button>
+<button id="listen" data-i="headphones" title="Escuchar clip"></button>
+<button id="pointer" class="on" data-i="pencil" title="Dibujar y mover (P)"></button>
+<button id="paint" data-i="brush" title="Pintar el clip seleccionado"></button>
+<button id="delete" data-i="trash" title="Eliminar clip (Supr)"></button>
+<button id="duplicate" data-i="copy" title="Duplicar (Ctrl B)"></button>
+<button id="split" data-i="split" title="Cortar clip (C)"></button>
+<button id="fit" data-i="fit" title="Ajustar al proyecto"></button>
+<i data-i="speaker"></i><b>Playlist - Arrangement</b><span id="clipName"></span><span class="spacer"></span>
+<button data-max="playlist" data-i="expand" title="Maximizar"></button><button data-do="viewList" data-i="close" title="Cerrar"></button></div>
+<div id="listBody">
+<div id="picker"><div class="title"><button data-do="newPat" data-i="keys" title="Nuevo patrón"></button><button data-do="import" data-i="wave" title="Importar"></button><button data-do="add" data-i="mic" title="Añadir pista"></button></div><div id="patterns"></div><button data-do="add" data-i="plus" title="Añadir pista"></button></div>
+<div id="editor"><div id="navigator"><button id="minus" data-i="minus" title="Alejar"></button><button id="plus" data-i="plus" title="Acercar"></button><input id="zoom" type="range" min="0" max="100" value="0" aria-label="Zoom horizontal"><div id="overview"></div></div>
+<main><div id="timeline"></div></main></div>
+</div></section>
+</div>
+<section class="window" id="console">
+<div class="title"><button data-menu="tools" data-i="triangle" title="Herramientas"></button><button id="resetMix" data-i="reset" title="Restablecer mezcla"></button><button id="compact" data-i="mixer" title="Cambiar ancho de canal"></button><select id="mixerSize" aria-label="Tamaño del mezclador"><option value="38">Compact</option><option value="46" selected>Compact 2</option><option value="65">Wide</option><option value="88">Extra large</option></select>
+<span class="grip"></span><b id="mixTitle"></b><span class="spacer"></span><button id="latency" title="Compensación de grabación"></button><button data-max="console" data-i="expand" title="Maximizar"></button><button id="closeMix" data-i="close" title="Ocultar mezclador"></button></div>
+<div id="mix"><div id="strips"></div><aside id="inspector"></aside></div>
+</section>
+</div></div>
+<input id="audioFile" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a" multiple hidden>
+<input id="projectFile" type="file" accept=".afstudio" hidden>
+<input id="pluginFile" type="file" accept=".wasm" hidden>
+<dialog id="dialog"><form method="dialog"><div id="content"></div><div class="end"><button value="cancel" formnovalidate>Cancelar</button><button value="ok" id="ok" class="primary">Aceptar</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="compiled.js"></script><script src="engine.js"></script><script src="session.js"></script><script src="icons.js"></script><script src="patterns.js"></script><script src="ui.js"></script><script src="midi.js"></script><script src="piano.js"></script><script src="desk.js"></script><script src="catalog.js"></script><script src="settings.js"></script><script src="app.js"></script><script src="edits.js"></script><script src="keys.js"></script><script src="backups.js"></script>
+</body></html>

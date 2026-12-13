@@ -1,0 +1,6 @@
+/build/
+/AFStudio/
+/AFStudio-Windows-x64.zip
+/studio/compiled.js
+/studio/dsp.wasm
+/node_modules/

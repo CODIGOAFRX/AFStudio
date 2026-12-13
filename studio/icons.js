@@ -1,0 +1,42 @@
+const paths={
+ playlist:'M2 3h20v18H2zM2 8h20M6 12h6m2 0h5M6 16h3m3 0h6',
+ rack:'M2 3h20v5H2zm0 7h20v5H2zm0 7h20v4H2zM9 4v3m0 4v3m0 4v2',
+ piano:'M3 16h6v4H3zm6-6h7v4H9zm6-6h6v4h-6zM3 4v1m0 4v1m12 9v1',
+ browser:'M4 3h7v5H4zm6 9h10v4H10zm0 6h10v4H10zM5 8v12h4m-4-6h4',
+ disk:'M3 3h15l3 3v15H3zM7 3v7h10V3M7 21v-7h10v7',
+ pencil:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4M4 16l4 4',
+ brush:'M10 15 19 3q4-1 2 3L12 17M10 15c-7-2-3 5-8 5 4 3 12 1 10-3z',
+ grid:'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18',
+ arrow:'M3 12h17M14 6l6 6-6 6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6',
+ star:'m12 2 3 7 7 .5-5 5 1.4 7-6.4-3.6-6.4 3.6 1.4-7-5-5L9 9Z',
+ file:'M5 2h10l4 4v16H5zM14 2v6h5M8 12h8m-8 4h6',
+ expand:'M4 4h16v16H4zM4 8h16',link:'M9 14l6-6m-4-2 3-3a5 5 0 0 1 7 7l-4 4m-4 4-3 3a5 5 0 0 1-7-7l4-4',
+ clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 5v7l5 3',
+ graph:'M4 18v2M8 10v10M12 7v13M16 12v8M20 3v17',
+ up:'m5 11 7-7 7 7m-7-7v16',triangle:'M8 5l9 7-9 7Z',
+ plug:'M6 8h12v5a6 6 0 0 1-12 0ZM9 8V3m6 5V3m-3 16v3',
+ folder:'M2 19V5q0-1 1-1h6l3 3h9q1 0 1 1v11q0 1-1 1H3q-1 0-1-1Z M2 10h20',
+ down:'m6 9 6 6 6-6',home:'M5 5v14 M19 5 9 12l10 7Z',play:'M6 4Q6 2 8 3l13 8q1 1 0 2L8 21q-2 1-2-1Z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',
+ stop:'M5 5h14v14H5Z',record:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0',
+ repeat:'M3 11V9q0-3 3-3h14m-4-4 4 4-4 4M21 13v2q0 3-3 3H4m4-4-4 4 4 4',
+ upload:'M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5',download:'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',
+ plus:'M5 12h14M12 5v14',minus:'M5 12h14',undo:'m9 5-6 6 6 6M3 11h11q7 0 7 8',redo:'m15 5 6 6-6 6m6-6H10q-7 0-7 8',
+ pointer:'M4 3l16 9-7 1-4 7Z',split:'M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 8l13 12M8 16 21 4',
+ copy:'M8 8h13v13H8zM15 5V3H3v12h2',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+ magnet:'m3 11 8-8 4 4-8 8a2 2 0 0 0 3 3l8-8 4 4-8 8A8 8 0 0 1 3 11Zm5-5 4 4m3 3 4 4',
+ fit:'M4 4v16M20 4v16M7 12h10M10 9l-3 3 3 3m4-6 3 3-3 3',
+ mixer:'M5 3v5m0 5v8M3 8h4v5H3zM12 3v10m0 5v3m-2-8h4v5h-4zM19 3v3m0 5v10M17 6h4v5h-4z',
+ reset:'M4 10A8.5 8.5 0 1 1 5 17M4 4v6h6',mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6',
+ drum:'M3 9Q12 4 21 9v9q-9 5-18 0zM3 9q9 5 18 0M5 11l3 8 4-7 4 7 3-8M3 2l8 6M21 2l-7 5',
+ bass:'M3 14q0-4 4-4l2-3 4 2 6-6 2 2-6 6 1 4-3 1q-2 8-8 4-4-3-2-6ZM8 15l2 2',
+ keys:'M2 5h20v14H2zM7 5v14m5-14v14m5-14v14M6 5v8h2V5m3 0v8h2V5m3 0v8h2V5',
+ wave:'M2 10v4m4-9v14m4-17v20m4-15v10m4-13v16m4-10v4',
+ headphones:'M3 17v-6a9 9 0 1 1 18 0v6M3 13h4v7H4q-1 0-1-1zm18 0h-4v7h3q1 0 1-1z',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.1',
+ more:'M5 12h.2M12 12h.2M19 12h.2',power:'M12 2v10M6 5a9 9 0 1 0 12 0',close:'M6 6l12 12M18 6 6 18',
+ speaker:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14'
+};
+function icon(k){
+ return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(['play','pause','stop','record','home'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(k==='more'?4:1.75)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+}
+for(const el of document.querySelectorAll('[data-i]')){el.innerHTML=icon(el.dataset.i);if(el.title)el.setAttribute('aria-label',el.title)}
