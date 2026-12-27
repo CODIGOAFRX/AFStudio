@@ -1,0 +1,129 @@
+/* Movimiento con las recetas de transitions.dev (Jakub Antalik). Los valores van literales; sólo cambian los selectores por los de esta web.
+   Primero la escala común, luego cada receta y al final lo que las une a esta interfaz. */
+
+:root {
+  /* ── Motion tokens — shared scale ──────────────────────────────
+     Reference these with var(--…) anywhere in your project. The
+     transitions below ship literal values so each snippet works on
+     its own; `transitions refine` maps hardcoded values back to
+     these tokens. */
+  /* Durations */
+  --duration-stagger: 40ms;  /* per-item stagger offset */
+  --duration-micro: 80ms;  /* tooltip/path delay, shake segment, large stagger */
+  --duration-quick: 150ms;  /* modal/dropdown close, text swap, tooltip appear */
+  --duration-fast: 250ms;  /* icon swap, dropdown/modal open, tabs sliding, page slide */
+  --duration-medium: 350ms;  /* panel close, toast close */
+  --duration-slow: 400ms;  /* panel open, skeleton content reveal, input clear */
+  --duration-very-slow: 500ms;  /* emphasis moments, badge appear, text reveal, success check */
+  /* Easings */
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);  /* modal/dropdown/panel open + close, page slide, resize, position change */
+  --ease-in-out: ease-in-out;  /* icon swap, text swap, text reveal, skeleton reveal */
+  --ease-out: ease-out;  /* tooltip open / close */
+  --ease-linear: linear;  /* shimmer, skeleton pulse, spinner */
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);  /* badge pop open */
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);  /* bouncy hover-out (avatar return) */
+  /* Distances */
+  --distance-micro: 4px;  /* text swap */
+  --distance-small: 6px;  /* error shake (small segment) */
+  --distance-base: 8px;  /* badge diagonal reveal, page slide, error shake (large segment) */
+  --distance-medium: 12px;  /* text reveal */
+  --distance-large: 30px;  /* check badge appear */
+  /* Scales */
+  --scale-large: 0.96;  /* modal open / close */
+  --scale-medium: 0.97;  /* dropdown open */
+  --scale-small: 0.98;  /* tooltip open */
+  --scale-tiny: 0.99;  /* dropdown close */
+  /* Blur */
+  --blur-small: 2px;  /* panel reveal, icon swap, text swap, skeleton reveal, number pop-in */
+  --blur-medium: 3px;  /* page slide, text reveal */
+  --blur-large: 8px;  /* success check open */
+}
+
+/* ---------- Button press and hover (39) ---------- */
+:root {
+  --press-hover-in: 120ms;
+  --press-hover-out: 200ms;
+  --press-dur: 80ms;
+  --press-release: 150ms;
+  --press-scale: 0.97;
+  --press-icon-scale: 0.95;
+  --press-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is(.topdeck, .bottomdeck, .end, .cfgActions) button {
+  transition:
+    scale var(--press-release) var(--press-ease),
+    background-color var(--press-hover-out) ease,
+    color var(--press-hover-out) ease,
+    border-color var(--press-hover-out) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.topdeck, .bottomdeck, .end, .cfgActions) button:hover {
+    transition-duration: var(--press-release), var(--press-hover-in), var(--press-hover-in);
+  }
+}
+:is(.topdeck, .bottomdeck, .end, .cfgActions) button:active {
+  scale: var(--press-scale);
+  transition-duration: var(--press-dur), var(--press-hover-in), var(--press-hover-in);
+}
+#tabs button:active { scale: var(--press-icon-scale); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.topdeck, .bottomdeck, .end, .cfgActions) button:active,
+  #tabs button:active { scale: none; }
+}
+
+/* ---------- Menu dropdown (05) ---------- */
+:root {
+  --dropdown-open-dur: 250ms;
+  --dropdown-close-dur: 150ms;
+  --dropdown-pre-scale: 0.97;
+  --dropdown-closing-scale: 0.99;
+  --dropdown-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Toast open / close (22) ---------- */
+:root {
+  --toast-open: 350ms;
+  --toast-close: 250ms;
+  --toast-distance: 16px;
+  --toast-blur: 2px;
+  --toast-scale: 0.97;
+  --toast-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Modal open / close (06) ---------- */
+:root {
+  --modal-open-dur: 250ms;
+  --modal-close-dur: 150ms;
+  --modal-scale: 0.96;
+  --modal-scale-close: 0.96;
+  --modal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Modal (06) sobre <dialog> nativo: mismas medidas, y el cierre también se ve sin esperar en JavaScript. */
+dialog { opacity: 0; transform: scale(var(--modal-scale-close)); transition: opacity var(--modal-close-dur) var(--modal-ease), transform var(--modal-close-dur) var(--modal-ease), overlay var(--modal-close-dur) allow-discrete, display var(--modal-close-dur) allow-discrete; }
+dialog[open] { opacity: 1; transform: none; transition-duration: var(--modal-open-dur); }
+@starting-style { dialog[open] { opacity: 0; transform: scale(var(--modal-scale)); } }
+dialog::backdrop { opacity: 0; transition: opacity var(--modal-close-dur) var(--modal-ease), overlay var(--modal-close-dur) allow-discrete, display var(--modal-close-dur) allow-discrete; }
+dialog[open]::backdrop { opacity: 1; transition-duration: var(--modal-open-dur); }
+@starting-style { dialog[open]::backdrop { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { dialog, dialog::backdrop { transition: none !important; } }
+
+/* ---------- Unión con AF Studio ---------- */
+/* En un estudio de audio nada puede hacer esperar: los pasos, los mandos y los clips responden al instante.
+   Sólo se anima lo que se abre encima y el gesto de pulsar. */
+/* Menu dropdown (05) sobre popover: crece desde donde se abre y se va antes. */
+#menu { opacity: 0; transform-origin: top left; transform: scale(var(--dropdown-closing-scale)); transition: opacity var(--dropdown-close-dur) var(--dropdown-ease), transform var(--dropdown-close-dur) var(--dropdown-ease), overlay var(--dropdown-close-dur) allow-discrete, display var(--dropdown-close-dur) allow-discrete; }
+#menu:popover-open { opacity: 1; transform: none; transition-duration: var(--dropdown-open-dur); }
+@starting-style { #menu:popover-open { opacity: 0; transform: scale(var(--dropdown-pre-scale)); } }
+@media (prefers-reduced-motion: reduce) { #menu { transition: none; } }
+/* Menu dropdown (05) sobre popover: crece desde donde se abre y se va antes. */
+#commands { opacity: 0; transform-origin: top center; transform: scale(var(--dropdown-closing-scale)); transition: opacity var(--dropdown-close-dur) var(--dropdown-ease), transform var(--dropdown-close-dur) var(--dropdown-ease), overlay var(--dropdown-close-dur) allow-discrete, display var(--dropdown-close-dur) allow-discrete; }
+#commands:popover-open { opacity: 1; transform: none; transition-duration: var(--dropdown-open-dur); }
+@starting-style { #commands:popover-open { opacity: 0; transform: scale(var(--dropdown-pre-scale)); } }
+@media (prefers-reduced-motion: reduce) { #commands { transition: none; } }
+
+/* Toast (22): el aviso se vacía al terminar, así que sólo se anima la entrada. */
+#toast:not(:empty) { transform: none; translate: -50% 0; transition: opacity var(--toast-open) var(--toast-ease), transform var(--toast-open) var(--toast-ease), filter var(--toast-open) var(--toast-ease); }
+@starting-style { #toast:not(:empty) { opacity: 0; transform: translateY(var(--toast-distance)) scale(var(--toast-scale)); filter: blur(var(--toast-blur)); } }
+@media (prefers-reduced-motion: reduce) { #toast:not(:empty) { transition: none; } }

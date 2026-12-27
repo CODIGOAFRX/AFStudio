@@ -2,17 +2,17 @@
 
 Una alternativa de código abierto a FL Studio para Windows x64. Después de años trabajando con FL Studio, quería poder grabar una voz sobre una base, editarla con los atajos que ya conozco y mezclar las pistas desde mi propio programa.
 
-[Descargar el instalador de Windows](https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.0/AFStudio-0.1.0-x64.msi) · [Ver la demo y las capturas](https://www.pedrogomez.dev/proyecto/af-studio/) · [Guía de uso](Guia.txt)
+[Descargar el instalador de Windows](https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.1/AFStudio-0.1.1-x64.msi) · [Ver la demo y las capturas](https://www.pedrogomez.dev/proyecto/af-studio/) · [Guía de uso](Guia.txt)
 
 ![Sesión Medianoche en AF Studio](AFStudio-vista.png)
 
 ## Primeros pasos
 
-1. Instala el MSI o extrae el [ZIP portátil](https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.0/AFStudio-Windows-x64.zip) y abre `AFStudio.exe`. Se necesita Windows x64, .NET Framework 4.6.2 o posterior y el entorno de ejecución Microsoft Edge WebView2.
+1. Instala el MSI o extrae el [ZIP portátil](https://github.com/CODIGOAFRX/AFStudio/releases/download/v0.1.1/AFStudio-Windows-x64.zip) y abre `AFStudio.exe`. Se necesita Windows x64, .NET Framework 4.6.2 o posterior y el entorno de ejecución Microsoft Edge WebView2.
 2. Pulsa Espacio para escuchar la sesión de ejemplo, Medianoche. F10 abre la configuración de dispositivos, búfer y temas.
 3. Para grabar, selecciona una pista de voz, conecta los auriculares y pulsa R. Ctrl + S guarda un proyecto `.afstudio` con su audio. Ctrl + R exporta la mezcla a WAV.
 
-La versión 0.1.0 es preliminar y el instalador se distribuye sin firma digital. El proyecto es independiente de Image-Line. Tiene formato de sesión propio, con efectos WASM y captura mono. No abre proyectos FLP ni carga plugins VST3 o CLAP. El tamaño de búfer físico depende del dispositivo.
+La versión 0.1.1 es preliminar y el instalador se distribuye sin firma digital. El proyecto es independiente de Image-Line. Tiene formato de sesión propio, con efectos WASM y captura mono. No abre proyectos FLP ni carga plugins VST3 o CLAP. El tamaño de búfer físico depende del dispositivo.
 
 ## Preferencias y teclado
 

@@ -8,7 +8,7 @@ if(!(Test-Path "$tool/candle.exe")){
     if((Get-FileHash build/wix.zip).Hash -ne '15D50463C73DCE31FBEA5440AC33AF47E92D54D4188166D207E9E39577B8FE0F'){throw 'Paquete WiX inesperado'}
     Expand-Archive -Path build/wix.zip -DestinationPath build/wix -Force
 }
-$version='0.1.0'
+$version='0.1.1'
 $files=@('AFStudio.exe','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll','Amplitud.wasm','Atajos.md','Manual.md','Configuraciones.md','Guia.txt','NOTICE.txt','LICENSE.txt','AFStudio-MIT.txt')
 $assets=Get-ChildItem AFStudio/studio -File | Sort-Object Name | ForEach-Object { 'studio\'+$_.Name }
 $components=foreach($name in $files+$assets){
